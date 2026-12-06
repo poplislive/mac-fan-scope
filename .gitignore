@@ -1,0 +1,6 @@
+.build/
+Build/
+._*
+.DS_Store
+*.app/
+*.sparseimage

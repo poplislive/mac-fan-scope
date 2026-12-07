@@ -29,15 +29,19 @@ If your startup disk is low on space, set `TMPDIR` to an existing folder on anot
 
 ### Fan control
 
-Fixed RPM and fan curves require an M4 Mac mini (`Mac16,10`), a valid **Apple Development** signing identity in Keychain, and administrator approval for the helper. To set up signing, open **Xcode → Settings → Apple Accounts**, sign in, and use **Manage Certificates** for your team to create an **Apple Development** certificate if needed. [Apple documents Personal Teams for local development](https://developer.apple.com/help/account/basics/about-your-developer-account/). First-time helper approval with a free Personal Team is still unverified.
+Fan control supports the M4 Mac mini (`Mac16,10`) and requires administrator approval for the signed helper. You can use **a free Xcode Personal Team** for local fan control. First-time helper enrollment, a measured fan curve response, and return to Automatic on quit were verified on macOS 27.2.1 using a separate test helper alongside an existing installation.
 
-From the same Terminal folder, run:
+Open **Xcode → Settings → Apple Accounts**, sign in, and select **Personal Team**. If you need a signing identity, open **Manage Certificates** and create an **Apple Development** certificate. [Apple’s Personal Team guide](https://developer.apple.com/help/account/basics/about-your-developer-account/#enable-a-personal-team-in-xcode)
+
+Run the fan control setup command in Terminal from the extracted source folder.
 
 ```zsh
 /bin/zsh setup.sh --fan-control
 ```
 
 Setup installs the signed build in `/Applications`. In the app, choose **Controls → Enable Fan Controller**. If prompted, approve Mac Fan Scope in **System Settings → General → Login Items & Extensions**, then click **Reconnect** in the app.
+
+If the first click shows **Operation not permitted**, click **Enable Fan Controller** again and check **Login Items & Extensions** for a pending approval. macOS may already have registered the approval request when that message appears.
 
 If you have multiple Apple Development identities, use `security find-identity -v -p codesigning` to find the right certificate hash. Then run `MACFANSCOPE_SIGN_IDENTITY="YOUR_CERTIFICATE_HASH" /bin/zsh setup.sh --fan-control` with that hash. To replace or switch builds, quit Mac Fan Scope and move the old app aside before running setup again.
 

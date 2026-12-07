@@ -25,6 +25,8 @@ Download the [source ZIP](https://github.com/poplislive/mac-fan-scope/archive/re
 
 This builds and opens Mac Fan Scope from `~/Applications`. Monitoring works without an Apple developer account.
 
+If your startup disk is low on space, set `TMPDIR` to an existing folder on another APFS volume before running either setup command.
+
 ### Fan control
 
 Fixed RPM and fan curves require an M4 Mac mini (`Mac16,10`), a valid **Apple Development** signing identity in Keychain, and administrator approval for the helper. To set up signing, open **Xcode → Settings → Apple Accounts**, sign in, and use **Manage Certificates** for your team to create an **Apple Development** certificate if needed. [Apple documents Personal Teams for local development](https://developer.apple.com/help/account/basics/about-your-developer-account/). First-time helper approval with a free Personal Team is still unverified.

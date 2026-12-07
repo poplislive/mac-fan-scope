@@ -9,6 +9,7 @@ if [ -n "${MACFANSCOPE_BUILD_DIR:-}" ]; then
 fi
 mkdir -p "$output"/{tmp,modules}
 export TMPDIR="$output/tmp"
+TMPPREFIX="$TMPDIR/zsh"
 export CLANG_MODULE_CACHE_PATH="$output/modules"
 bundle="$output/Mac Fan Scope.app"
 mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"

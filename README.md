@@ -13,6 +13,32 @@ A small native macOS fan monitor and controller, built with SwiftUI. Tested on a
 
 Fan control uses the app's own signed helper (installed with Apple's Service Management and approved in System Settings). Without it, the monitor works unchanged and writes nothing.
 
+## Quick Start
+
+Download the [source ZIP](https://github.com/poplislive/mac-fan-scope/archive/refs/heads/main.zip) and unzip it. In Terminal, type `cd` followed by a space, drag the extracted `mac-fan-scope-main` folder into Terminal, and press Return. If you need Apple's build tools, run `xcode-select --install` and finish the installation first.
+
+### Monitoring
+
+```zsh
+/bin/zsh setup.sh
+```
+
+This builds and opens Mac Fan Scope from `~/Applications`. Monitoring works without an Apple developer account.
+
+### Fan control
+
+Fixed RPM and fan curves require an M4 Mac mini (`Mac16,10`), a valid **Apple Development** signing identity in Keychain, and administrator approval for the helper. To set up signing, open **Xcode → Settings → Apple Accounts**, sign in, and use **Manage Certificates** for your team to create an **Apple Development** certificate if needed. [Apple documents Personal Teams for local development](https://developer.apple.com/help/account/basics/about-your-developer-account/). First-time helper approval with a free Personal Team is still unverified.
+
+From the same Terminal folder, run:
+
+```zsh
+/bin/zsh setup.sh --fan-control
+```
+
+Setup installs the signed build in `/Applications`. In the app, choose **Controls → Enable Fan Controller**. If prompted, approve Mac Fan Scope in **System Settings → General → Login Items & Extensions**, then click **Reconnect** in the app.
+
+If you have multiple Apple Development identities, use `security find-identity -v -p codesigning` to find the right certificate hash. Then run `MACFANSCOPE_SIGN_IDENTITY="YOUR_CERTIFICATE_HASH" /bin/zsh setup.sh --fan-control` with that hash. To replace or switch builds, quit Mac Fan Scope and move the old app aside before running setup again.
+
 ## Fan controls
 
 ![Mac Fan Scope curve editor showing Balanced active and a six-point Custom curve pending](Assets/curve-editor.jpg)

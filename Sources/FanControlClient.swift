@@ -55,13 +55,19 @@ import ServiceManagement
     func setup() {
         guard isPackaged else { return }
         do {
-            if daemon.status == .notRegistered || daemon.status == .notFound { try daemon.register() }
-            if daemon.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
-            connect()
+            let status = daemon.status
+            if status == .notRegistered || status == .notFound { try daemon.register() }
         } catch {
-            let e = error as NSError
-            message = "macOS didn’t register the controller: \(e.localizedDescription) (\(e.domain) \(e.code))"
+            // macOS can record an approval request before register() reports an error.
+            let status = daemon.status
+            if status != .requiresApproval && status != .enabled {
+                let e = error as NSError
+                message = "macOS didn’t register the controller: \(e.localizedDescription) (\(e.domain) \(e.code))"
+                return
+            }
         }
+        if daemon.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
+        connect()
     }
     func disconnect() {
         generation = UUID()

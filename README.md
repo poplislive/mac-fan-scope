@@ -39,9 +39,7 @@ Run the fan control setup command in Terminal from the extracted source folder.
 /bin/zsh setup.sh --fan-control
 ```
 
-Setup installs the signed build in `/Applications`. In the app, choose **Controls → Enable Fan Controller**. If prompted, approve Mac Fan Scope in **System Settings → General → Login Items & Extensions**, then click **Reconnect** in the app.
-
-If the first click shows **Operation not permitted**, click **Enable Fan Controller** again and check **Login Items & Extensions** for a pending approval. macOS may already have registered the approval request when that message appears.
+Setup installs the signed build in `/Applications`. In the app, choose **Controls → Enable Fan Controller**. When approval is needed, Mac Fan Scope opens **System Settings → General → Login Items & Extensions**. Approve Mac Fan Scope there, then click **Reconnect** in the app.
 
 If you have multiple Apple Development identities, use `security find-identity -v -p codesigning` to find the right certificate hash. Then run `MACFANSCOPE_SIGN_IDENTITY="YOUR_CERTIFICATE_HASH" /bin/zsh setup.sh --fan-control` with that hash. To replace or switch builds, quit Mac Fan Scope and move the old app aside before running setup again.
 

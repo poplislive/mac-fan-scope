@@ -5,6 +5,9 @@ import Combine
 import IOKit.pwr_mgt
 import OSLog
 
+// Use the property wrapper when the standalone Command Line Tools lack the SwiftUI State macro plugin.
+private typealias ViewState<Value> = SwiftUI.State<Value>
+
 private let dashboardLog = Logger(subsystem: "com.popl.macfanscope", category: "dashboard")
 
 struct Sensor: Identifiable, Codable {
@@ -145,9 +148,9 @@ struct ControlPanel: View {
     @ObservedObject var fan: FanController
     @ObservedObject var presets: PresetModel
     @Binding var draft: FanDraft
-    @State private var presetName = ""
-    @State private var editing: UUID?
-    @State private var minutes = 30
+    @ViewState private var presetName = ""
+    @ViewState private var editing: UUID?
+    @ViewState private var minutes = 30
     private var range: ClosedRange<Int>? {
         guard let t = sample?.telemetry else { return nil }
         return t.minimum...t.maximum
@@ -412,8 +415,8 @@ struct FanGraphEditor: View {
 
     @Binding var draft: FanDraft
     let reading: Double?
-    @State private var selection = 0
-    @State private var dragStart: PointDrag?
+    @ViewState private var selection = 0
+    @ViewState private var dragStart: PointDrag?
     @GestureState private var dragging = false
 
     var body: some View {
@@ -595,7 +598,7 @@ struct Dashboard: View {
     @ObservedObject var presets: PresetModel
     @Binding var draft: FanDraft
     @StateObject private var session = WorkSession()
-    @State private var controls = false
+    @ViewState private var controls = false
     @AppStorage("fahrenheit") var fahrenheit = false
     private let timer = Timer.publish(every: 3, on: .main, in: .common).autoconnect()
     private var sample: Sample? { monitor.sample }
@@ -730,7 +733,7 @@ struct MenuContent: View {
     @StateObject private var monitor = Monitor()
     @StateObject private var fan = FanController()
     @StateObject private var presets = PresetModel()
-    @State private var draft = FanDraft()
+    @ViewState private var draft = FanDraft()
     init() {
         if CommandLine.arguments.contains("--self-test") {
             let pass = FanPolicy.curve(70, start: 50, full: 90, minimum: 1000, maximum: 5000) == 3000

@@ -47,7 +47,7 @@ fi
 
 mkdir -p -- "$install_dir"
 [[ -w "$install_dir" ]] || fail "You need write access to $install_dir."
-stage="$(mktemp -d /private/tmp/mac-fan-scope.XXXXXXXX)"
+stage="$(mktemp -d "${TMPDIR:-/private/tmp}/mac-fan-scope.XXXXXXXX")"
 trap 'rm -rf -- "$stage"' EXIT
 if $fan_control; then
     MACFANSCOPE_BUILD_DIR="$stage" MACFANSCOPE_SIGN_IDENTITY="$identity" MACFANSCOPE_REUSE_HELPER='' \

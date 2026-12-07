@@ -27,7 +27,7 @@ static bool exchange(io_connect_t connection, ReadMessage *in, ReadMessage *out)
         == KERN_SUCCESS && n == sizeof *out && out->result == 0;
 }
 bool readTelemetry(const char *key, double *value) {
-    const char *allowed[] = {"FNum","F0Ac","F0Mn","F0Mx","Te05","Te09","Tp01","Tp05","Tp09","Tp0D","Tp0V","Tp0Y","Tg0G","Tg0H","Tg0K","Tg0L","Tm0p"};
+    const char *allowed[] = {"FNum","F0Ac","F0Md","F0Tg","F0Mn","F0Mx","Te05","Te09","Tp01","Tp05","Tp09","Tp0D","Tp0V","Tp0Y","Tg0G","Tg0H","Tg0K","Tg0L","Tm0p"};
     bool found = false;
     for (size_t i=0; i<sizeof allowed/sizeof *allowed; i++) if (!strcmp(key, allowed[i])) found=true;
     if (!found || !value) return false;

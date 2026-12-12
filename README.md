@@ -81,6 +81,30 @@ Hardware checks on the M4 Mac mini confirmed Fixed RPM, graph curves, preset sel
 
 Hardware checks still open include sleep/wake, helper restart recovery, a cool-Mac decrease, a failed fan write, and takeover by another controller. Software checks cover recovery after helper restart, cool decreases, write failures, and takeover. The helper refuses any model other than Mac16,10. The AppleSMC interface is undocumented and may change between macOS versions. Use at your own risk. Builds are signed for local development only. See [Controller/README.md](Controller/README.md) for the design.
 
+## Project structure
+
+<!-- readme-monitor:start:project-structure hash=b16c58b3da7c -->
+Top-level layout of the default branch:
+
+```text
+Assets/
+Controller/
+Sources/
+Tests/
+Tools/
+build.sh
+LICENSE
+README.md
+setup.sh
+```
+<!-- readme-monitor:end:project-structure -->
+
+## Recent changes
+
+<!-- readme-monitor:start:recent-changes hash=475c20f2d5fb -->
+No releases have been published yet. See the [commit history](https://github.com/poplislive/mac-fan-scope/commits/main) for changes.
+<!-- readme-monitor:end:recent-changes -->
+
 ## License
 
 Released under the [MIT License](LICENSE). Copyright (c) 2026 PopLisLive.
